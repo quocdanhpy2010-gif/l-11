@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kì 1 - Vật Lí 11 | THPT Trần Quốc Tuấn</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom subtle animations and scrollbar */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    .math-formula {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+    }
+    /* Hide scrollbar for horizontal tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+              Ôn Tập Vật Lí 11 — HK1
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+              THPT Trần Quốc Tuấn • Năm học 2026 - 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer & Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- 45-min Timer Widget -->
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="timer-display" class="text-xs sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-100 w-11 text-center">45:00</span>
+            <button id="timer-toggle-btn" title="Bắt đầu / Tạm dừng đồng hồ 45 phút"
+              class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+              Bắt đầu
+            </button>
+            <button id="timer-reset-btn" title="Đặt lại đồng hồ"
+              class="p-1 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dark/Light Mode Toggle -->
+          <button id="theme-toggle" aria-label="Chuyển đổi giao diện sáng tối"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Section Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+        <button data-tab="dashboard" class="main-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-blue-600 text-white shadow-sm">
+          <span>📊</span> Trang chủ & Ma trận
+        </button>
+        <button data-tab="theory" class="main-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>📘</span> Lý thuyết & Công thức
+        </button>
+        <button data-tab="practice" class="main-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>✍️</span> Luyện tập 3 Đề thi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: DASHBOARD & MATRIX                  -->
+    <!-- ========================================== -->
+    <section id="tab-dashboard" class="tab-content space-y-6 animate-fadeIn">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-lg">
+        <div class="absolute -right-10 -top-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-semibold mb-4">
+            🎯 Bám sát ma trận Tổ Vật lí - Công nghệ
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+            Chinh phục đề kiểm tra Cuối Học Kì 1 — Vật Lí 11
+          </h2>
+          <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-6">
+            Tổng hợp đầy đủ <strong>2 chương trọng tâm</strong> (Dao động & Sóng), hệ thống công thức dễ nhớ, thang sóng điện từ tương tác và trọn bộ <strong>3 đề ôn tập</strong> có chấm điểm tự động kèm lời giải chi tiết.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('practice'); selectExam('de1');" class="px-5 py-2.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 shadow-md transition">
+              Bắt đầu làm Đề số 1
+            </button>
+            <button onclick="switchTab('theory')" class="px-5 py-2.5 rounded-xl bg-blue-500/40 hover:bg-blue-500/60 border border-white/30 text-white font-semibold text-sm transition">
+              Xem tóm tắt công thức
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Thời gian thi</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">45 phút</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Có đồng hồ bấm giờ</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Phạm vi kiến thức</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">2 Chương</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dao động & Sóng (11 bài)</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Đề ôn tập</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">3 Đề</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Đầy đủ 4 phần chuẩn</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Tiến độ của bạn</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400"><span id="dash-correct">0</span> câu đúng</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Đã trả lời <span id="dash-answered">0</span> câu</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Exam Cards -->
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 transition shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-bold">Đề số 1</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">18 TN • 4 Đ/S • 6 TLN</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Ôn tập cuối kì 1 — Đề số 1</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Đầy đủ câu hỏi có đồ thị sóng, dao động điều hòa và bài tập thực tế.</p>
+          </div>
+          <button onclick="switchTab('practice'); selectExam('de1');" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">
+            Làm Đề số 1 →
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold">Đề số 2</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">12 TN • 2 Đ/S • 4 TLN • 3 TL</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Ôn tập HK1 — Đề số 2</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Tập trung sóng FM, kính viễn vọng James Webb, giao thoa Y-âng và sóng dừng.</p>
+          </div>
+          <button onclick="switchTab('practice'); selectExam('de2');" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+            Làm Đề số 2 →
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 transition shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Đề số 3</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">12 TN • 2 Đ/S • 4 TLN • 3 TL</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Ôn tập HK1 — Đề số 3</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Bảng thang sóng điện từ, thí nghiệm cột khí cộng hưởng và bài toán Y-âng nâng cao.</p>
+          </div>
+          <button onclick="switchTab('practice'); selectExam('de3');" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+            Làm Đề số 3 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Exact Exam Matrix Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Ma trận đề kiểm tra Cuối học kì I — Vật lí 11</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nguồn: Trường THPT Trần Quốc Tuấn • Tổ Vật lí - Công nghệ (Thời gian: 45 phút)</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Biết (B) • Hiểu (H) • Vận dụng (VD)
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-700">
+                <th rowspan="3" class="p-3 border-r border-slate-200 dark:border-slate-700 text-center">TT</th>
+                <th rowspan="3" class="p-3 border-r border-slate-200 dark:border-slate-700 min-w-[130px]">Chủ đề / Chương</th>
+                <th rowspan="3" class="p-3 border-r border-slate-200 dark:border-slate-700 min-w-[210px]">Nội dung / đơn vị kiến thức</th>
+                <th colspan="9" class="p-2 border-r border-b border-slate-200 dark:border-slate-700 text-center">TNKQ</th>
+                <th colspan="3" rowspan="2" class="p-2 border-r border-b border-slate-200 dark:border-slate-700 text-center">Tự luận</th>
+                <th colspan="3" rowspan="2" class="p-2 border-b border-slate-200 dark:border-slate-700 text-center bg-blue-50 dark:bg-blue-900/30">Tổng</th>
+              </tr>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-semibold border-b border-slate-200 dark:border-slate-700">
+                <th colspan="3" class="p-1.5 border-r border-slate-200 dark:border-slate-700 text-center">Nhiều lựa chọn</th>
+                <th colspan="3" class="p-1.5 border-r border-slate-200 dark:border-slate-700 text-center">Đúng – Sai</th>
+                <th colspan="3" class="p-1.5 border-r border-slate-200 dark:border-slate-700 text-center">Trả lời ngắn</th>
+              </tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700 text-center">
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">B</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">H</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">VD</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">B</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">H</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">VD</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">B</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">H</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">VD</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">B</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">H</th>
+                <th class="p-1.5 w-8 border-r border-slate-200 dark:border-slate-700">VD</th>
+                <th class="p-1.5 w-9 border-r border-slate-200 dark:border-slate-700 bg-blue-50 dark:bg-blue-900/20">B</th>
+                <th class="p-1.5 w-9 border-r border-slate-200 dark:border-slate-700 bg-blue-50 dark:bg-blue-900/20">H</th>
+                <th class="p-1.5 w-9 bg-blue-50 dark:bg-blue-900/20">VD</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: THEORY & FORMULA HUB                -->
+    <!-- ========================================== -->
+    <section id="tab-theory" class="tab-content hidden space-y-6 animate-fadeIn">
+      <!-- Filter bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Tóm tắt Lý thuyết & Công thức</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Hệ thống kiến thức trọng tâm bám sát 11 đơn vị trong ma trận đề thi</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="filterTheory('all')" class="theory-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white transition">Tất cả</button>
+          <button onclick="filterTheory('c1')" class="theory-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Chương I: Dao động</button>
+          <button onclick="filterTheory('c2')" class="theory-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Chương II: Sóng</button>
+        </div>
+      </div>
+
+      <!-- Interactive Electromagnetic Spectrum Explorer -->
+      <div class="theory-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm" data-chapter="c2">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+            🌈 Thang sóng điện từ tương tác
+          </h3>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Chạm / bấm vào từng vùng sóng</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 mb-4">
+          <button onclick="showEM(0)" class="em-btn p-2.5 rounded-xl bg-red-600 text-white text-xs font-bold shadow hover:opacity-90 transition">Sóng vô tuyến</button>
+          <button onclick="showEM(1)" class="em-btn p-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold shadow hover:opacity-90 transition">Tia hồng ngoại</button>
+          <button onclick="showEM(2)" class="em-btn p-2.5 rounded-xl bg-gradient-to-r from-red-500 via-green-500 to-violet-500 text-white text-xs font-bold shadow hover:opacity-90 transition">Ánh sáng nhìn thấy</button>
+          <button onclick="showEM(3)" class="em-btn p-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold shadow hover:opacity-90 transition">Tia tử ngoại</button>
+          <button onclick="showEM(4)" class="em-btn p-2.5 rounded-xl bg-indigo-700 text-white text-xs font-bold shadow hover:opacity-90 transition">Tia X</button>
+          <button onclick="showEM(5)" class="em-btn p-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold shadow hover:opacity-90 transition">Tia Gamma</button>
+        </div>
+        <div id="em-info-box" class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 text-sm">
+          <!-- Filled by JS -->
+        </div>
+        <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-2 px-1">
+          <span>← Bước sóng (λ) giảm dần</span>
+          <span>Tần số (f) & Năng lượng tăng dần →</span>
+        </div>
+      </div>
+
+      <!-- Theory Cards Grid -->
+      <div id="theory-grid" class="grid md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: INTERACTIVE PRACTICE TESTS          -->
+    <!-- ========================================== -->
+    <section id="tab-practice" class="tab-content hidden space-y-6 animate-fadeIn">
+      <!-- Exam Selector & Live Score Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Exam Switcher -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectExam('de1')" data-exam="de1" class="exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white transition">Đề số 1</button>
+          <button onclick="selectExam('de2')" data-exam="de2" class="exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Đề số 2</button>
+          <button onclick="selectExam('de3')" data-exam="de3" class="exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Đề số 3</button>
+          <button onclick="selectExam('all')" data-exam="all" class="exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Tất cả câu hỏi</button>
+        </div>
+
+        <!-- Score & Reset -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 text-sm">
+            <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold">
+              ✓ Đúng: <span id="live-correct">0</span>
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold">
+              ✗ Sai: <span id="live-wrong">0</span>
+            </span>
+          </div>
+          <button onclick="resetCurrentExam()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Làm lại đề
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+        <div id="exam-progress-bar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Dynamic Questions Container -->
+      <div id="questions-container" class="space-y-8">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Ứng dụng ôn tập Cuối Học Kì 1 — Môn Vật Lí 11 (Trường THPT Trần Quốc Tuấn)</span>
+      <span>Chúc bạn ôn tập hiệu quả và đạt điểm cao! 🎯</span>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application Logic & Data -->
+  <script>
+    // =========================================================================
+    // 1. DARK / LIGHT MODE TOGGLE
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // =========================================================================
+    // 2. 45-MINUTE EXAM TIMER
+    // =========================================================================
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById('timer-display');
+    const timerToggleBtn = document.getElementById('timer-toggle-btn');
+    const timerResetBtn = document.getElementById('timer-reset-btn');
+
+    function updateTimerUI() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (timerSeconds <= 300) {
+        timerDisplay.classList.add('text-rose-600', 'dark:text-rose-400');
+      } else {
+        timerDisplay.classList.remove('text-rose-600', 'dark:text-rose-400');
+      }
+    }
+
+    timerToggleBtn.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggleBtn.textContent = 'Tiếp tục';
+      } else {
+        timerToggleBtn.textContent = 'Tạm dừng';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerToggleBtn.textContent = 'Hết giờ';
+          }
+        }, 1000);
+      }
+    });
+
+    timerResetBtn.addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 45 * 60;
+      timerToggleBtn.textContent = 'Bắt đầu';
+      updateTimerUI();
+    });
+
+    // =========================================================================
+    // 3. TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'main-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-blue-600 text-white shadow-sm';
+        } else {
+          btn.className = 'main-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // 4. EXAM MATRIX DATA (EXACT FROM DOCX)
+    // =========================================================================
+    const matrixData = [
+      { tt: '1', ch: 'Chương I: Dao động', name: '1.1. Dao động điều hòa.', vals: [1,0,0, 1,0,0, 0,0,0, 0,0,0, 2,0,0] },
+      { tt: '',  ch: '', name: '1.2. Mô tả dao động.', vals: [0,0,0, 0,0,0, 0,1,0, 0,0,0, 0,1,0] },
+      { tt: '',  ch: '', name: '1.3. Vận tốc, gia tốc trong dao động điều hòa.', vals: [1,0,0, 1,0,1, 0,0,1, 0,0,0, 1,1,2] },
+      { tt: '',  ch: '', name: '1.4. Động năng, thế năng. Sự chuyển hóa năng lượng.', vals: [1,0,0, 0,1,0, 0,0,0, 1,0,0, 2,2,0] },
+      { tt: '',  ch: '', name: '1.5. Dao động tắt dần. Cưỡng bức. Cộng hưởng.', vals: [1,0,0, 0,0,0, 0,0,0, 0,0,0, 1,0,0] },
+      { tt: '2', ch: 'Chương II: Sóng', name: '2.1. Mô tả sóng', vals: [1,0,0, 0,0,0, 0,0,0, 0,0,1, 1,0,1] },
+      { tt: '',  ch: '', name: '2.2. Sóng ngang. Sóng dọc. Sự truyền năng lượng sóng', vals: [1,0,0, 0,0,0, 0,0,0, 0,0,0, 1,0,0] },
+      { tt: '',  ch: '', name: '2.3. Sóng điện từ', vals: [1,0,0, 0,0,0, 0,1,0, 0,0,0, 1,1,0] },
+      { tt: '',  ch: '', name: '2.4. Giao thoa sóng', vals: [1,0,0, 2,1,1, 0,0,0, 0,1,1, 3,2,2] },
+      { tt: '',  ch: '', name: '2.5. Sóng dừng', vals: [1,0,0, 0,0,0, 0,1,0, 0,1,0, 1,2,1] },
+      { tt: '',  ch: '', name: '2.6. Thực hành: Đo tốc độ truyền âm', vals: [1,0,0, 0,0,0, 0,0,0, 0,0,0, 1,0,0] },
+    ];
+
+    function renderMatrix() {
+      const tbody = document.getElementById('matrix-tbody');
+      tbody.innerHTML = matrixData.map(row => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <td class="p-2.5 border-r border-slate-200 dark:border-slate-800 text-center font-bold">${row.tt}</td>
+          <td class="p-2.5 border-r border-slate-200 dark:border-slate-800 font-semibold text-blue-700 dark:text-blue-400">${row.ch}</td>
+          <td class="p-2.5 border-r border-slate-200 dark:border-slate-800">${row.name}</td>
+          ${row.vals.map((v, i) => `
+            <td class="p-2 text-center ${i < 14 ? 'border-r border-slate-200 dark:border-slate-800' : ''} ${i >= 12 ? 'bg-blue-50/50 dark:bg-blue-900/10 font-bold text-blue-700 dark:text-blue-300' : (v > 0 ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-300 dark:text-slate-600')}">
+              ${v === 0 && i < 12 ? '' : v}
+            </td>
+          `).join('')}
+        </tr>
+      `).join('');
+    }
+    renderMatrix();
+
+    // =========================================================================
+    // 5. THEORY & ELECTROMAGNETIC SPECTRUM
+    // =========================================================================
+    const emData = [
+      { name: 'Sóng vô tuyến', lambda: '1 mm – 100 km', freq: '3000 Hz – 300·10⁹ Hz', desc: 'Dùng trong thông tin liên lạc (AM, FM, truyền hình, vệ tinh). Truyền được trong chân không với tốc độ c = 3·10⁸ m/s.' },
+      { name: 'Tia hồng ngoại', lambda: '760 nm – 1 mm', freq: '300·10⁹ Hz – 395·10¹² Hz', desc: 'Tác dụng nhiệt nổi bật. Ứng dụng trong điều khiển từ xa, camera nhiệt, kính thiên văn hồng ngoại James Webb.' },
+      { name: 'Ánh sáng nhìn thấy', lambda: '380 nm – 760 nm', freq: '395·10¹² Hz – 790·10¹² Hz', desc: 'Từ đỏ (760 nm) đến tím (380 nm). Mắt người cảm nhận trực tiếp được.' },
+      { name: 'Tia tử ngoại (UV)', lambda: '10 nm – 380 nm', freq: '790·10¹² Hz – 3000·10¹² Hz', desc: 'Có tác dụng sinh học, làm phát quang, khử trùng nước/y tế, phát hiện tiền giả.' },
+      { name: 'Tia X (Rơnghen)', lambda: '30 pm – 3 nm', freq: '100·10¹⁵ Hz – 10·10¹⁸ Hz', desc: 'Khả năng đâm xuyên mạnh. Dùng trong chụp X-quang y tế và máy soi chiếu hành lí tại sân bay.' },
+      { name: 'Tia Gamma (γ)', lambda: '< 10 pm', freq: '> 10¹⁹ Hz', desc: 'Năng lượng lớn nhất, đâm xuyên cực mạnh. Phát ra từ các phản ứng hạt nhân, dùng trong xạ trị.' }
+    ];
+
+    function showEM(idx) {
+      const item = emData[idx];
+      document.getElementById('em-info-box').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <h4 class="text-base font-extrabold text-blue-700 dark:text-blue-400">${item.name}</h4>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold">λ: ${item.lambda}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold">f: ${item.freq}</span>
+          </div>
+        </div>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${item.desc}</p>
+      `;
+    }
+    showEM(0);
+
+    const theoryCards = [
+      {
+        ch: 'c1', title: '1.1. Dao động điều hòa',
+        formulas: [
+          'x = A·cos(ωt + φ)',
+          'ω = 2πf = 2π/T (rad/s)',
+          'Quãng đường trong 1 chu kì: S = 4A'
+        ],
+        tip: 'A là biên độ (>0), ω là tần số góc (>0), φ là pha ban đầu (rad).'
+      },
+      {
+        ch: 'c1', title: '1.2 & 1.3. Vận tốc, gia tốc trong DĐĐH',
+        formulas: [
+          'v = -ωA·sin(ωt + φ)  ⇒  v_max = ωA',
+          'a = -ω²x = -ω²A·cos(ωt + φ)  ⇒  a_max = ω²A',
+          'Hệ thức độc lập: A² = x² + v²/ω²'
+        ],
+        tip: 'v sớm pha π/2 so với x; a ngược pha (lệch π) so với x.'
+      },
+      {
+        ch: 'c1', title: '1.4. Động năng, Thế năng, Cơ năng',
+        formulas: [
+          'W_đ = ½mv²  |  W_t = ½kx² = ½mω²x²',
+          'W = W_đ + W_t = ½kA² = ½mω²A² = const',
+          'Con lắc lò xo: ω = √(k/m)  |  Con lắc đơn: T = 2π√(l/g)'
+        ],
+        tip: 'Cơ năng tỉ lệ với bình phương biên độ (A²). Khi W_đ tăng thì W_t giảm.'
+      },
+      {
+        ch: 'c1', title: '1.5. Tắt dần, Cưỡng bức & Cộng hưởng',
+        formulas: [
+          'Điều kiện cộng hưởng: f_cưỡng bức = f_0 (hoặc T = T_0)',
+          'Tàu chạy qua chỗ nối ray xóc mạnh nhất: v = L / T_0'
+        ],
+        tip: 'Biên độ dao động cưỡng bức không đổi theo thời gian, phụ thuộc biên độ ngoại lực.'
+      },
+      {
+        ch: 'c2', title: '2.1 & 2.2. Mô tả sóng, Sóng ngang & Sóng dọc',
+        formulas: [
+          'v = λ / T = λ·f',
+          'Độ lệch pha: Δφ = 2πd / λ',
+          'Đơn vị cường độ sóng: W/m²'
+        ],
+        tip: 'Sóng ngang truyền trong rắn và bề mặt lỏng. Sóng dọc truyền trong rắn, lỏng, khí.'
+      },
+      {
+        ch: 'c2', title: '2.4. Giao thoa sóng & Y-âng',
+        formulas: [
+          'Hai nguồn kết hợp: cùng phương, cùng f, Δφ không đổi',
+          'Cực đại: d₂ - d₁ = kλ  |  Cực tiểu: d₂ - d₁ = (k + ½)λ',
+          'Khoảng vân Y-âng: i = λD / a  |  x_sáng = k·i  |  x_tối = (k + ½)i'
+        ],
+        tip: 'Số vân sáng trên bề rộng L đối xứng: N_s = 2·⌊L/(2i)⌋ + 1.'
+      },
+      {
+        ch: 'c2', title: '2.5. Sóng dừng',
+        formulas: [
+          '2 đầu cố định: L = k·(λ/2)  (k bó sóng, k+1 nút sóng)',
+          '1 đầu cố định, 1 đầu tự do: L = (2n+1)·(λ/4)',
+          'Khoảng cách 2 nút (hoặc 2 bụng) liên tiếp: λ/2'
+        ],
+        tip: 'Hai bụng sóng thuộc 2 bó cạnh nhau luôn dao động ngược pha nhau.'
+      },
+      {
+        ch: 'c2', title: '2.6. Thực hành đo tốc độ truyền âm',
+        formulas: [
+          'Giá trị trung bình: f̄ = (f₁ + f₂ + ... + fₙ) / n',
+          'Sai số trung bình: Δf̄ = (|f̄-f₁| + ... + |f̄-fₙ|) / n',
+          'Ống khí cộng hưởng: λ = 2(L₂ - L₁)'
+        ],
+        tip: 'Chu kì trên dao động kí: T = (số ô) × (thời gian / ô).'
+      }
+    ];
+
+    function renderTheory(filter = 'all') {
+      const grid = document.getElementById('theory-grid');
+      const filtered = filter === 'all' ? theoryCards : theoryCards.filter(c => c.ch === filter);
+      grid.innerHTML = filtered.map(c => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-blue-400 dark:hover:border-blue-500 transition">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md mb-2 ${c.ch === 'c1' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300'}">
+            ${c.ch === 'c1' ? 'Chương I: Dao động' : 'Chương II: Sóng'}
+          </span>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">${c.title}</h3>
+          <div class="space-y-1.5 mb-3">
+            ${c.formulas.map(f => `
+              <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 font-mono text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-300 border border-slate-200/70 dark:border-slate-700/70">
+                ${f}
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-1.5">
+            <span>💡</span><span>${c.tip}</span>
+          </p>
+        </div>
+      `).join('');
+    }
+    function filterTheory(ch) {
+      document.querySelectorAll('.theory-filter-btn').forEach(btn => {
+        const isMatch = (ch === 'all' && btn.textContent === 'Tất cả') ||
+                        (ch === 'c1' && btn.textContent.includes('Chương I')) ||
+                        (ch === 'c2' && btn.textContent.includes('Chương II'));
+        btn.className = isMatch
+          ? 'theory-filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white transition'
+          : 'theory-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition';
+      });
+      renderTheory(ch);
+    }
+    renderTheory('all');
+
+    // =========================================================================
+    // 6. SVG DIAGRAMS FOR SPECIFIC QUESTIONS
+    // =========================================================================
+    const svgs = {
+      de1_p1_q11: `<svg viewBox="0 0 360 150" class="w-full max-w-md mx-auto my-3 rounded-xl bg-slate-50 dark:bg-slate-800 p-2 border border-slate-200 dark:border-slate-700">
+        <line x1="35" y1="75" x2="345" y2="75" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="35" y1="15" x2="35" y2="135" stroke="currentColor" stroke-width="1.5"/>
+        <text x="8" y="25" font-size="11" fill="currentColor">u (cm)</text>
+        <text x="315" y="135" font-size="11" fill="currentColor">x (cm)</text>
+        <text x="20" y="38" font-size="10" fill="currentColor">4</text>
+        <text x="15" y="118" font-size="10" fill="currentColor">-4</text>
+        <path d="M 35 35 C 65 35, 75 75, 95 75 C 115 75, 125 115, 155 115 C 185 115, 195 75, 215 75 C 235 75, 245 35, 275 35 C 305 35, 315 75, 335 75" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="155" y1="75" x2="155" y2="115" stroke="currentColor" stroke-dasharray="3 3"/>
+        <line x1="275" y1="35" x2="275" y2="75" stroke="currentColor" stroke-dasharray="3 3"/>
+        <circle cx="155" cy="115" r="3.5" fill="#ef4444"/>
+        <circle cx="275" cy="35" r="3.5" fill="#ef4444"/>
+        <text x="90" y="90" font-size="10" fill="currentColor">6</text>
+        <text x="148" y="90" font-size="10" fill="currentColor">12</text>
+        <text x="208" y="90" font-size="10" fill="currentColor">18</text>
+        <text x="268" y="90" font-size="10" fill="currentColor">24</text>
+        <text x="328" y="90" font-size="10" fill="currentColor">30</text>
+      </svg>`,
+      de1_p2_q4: `<svg viewBox="0 0 360 110" class="w-full max-w-md mx-auto my-3 rounded-xl bg-slate-50 dark:bg-slate-800 p-2 border border-slate-200 dark:border-slate-700">
+        <line x1="20" y1="55" x2="340" y2="55" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 20 55 Q 73 10, 126 55 T 233 55 T 340 55" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        <path d="M 20 55 Q 73 100, 126 55 T 233 55 T 340 55" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="20" cy="55" r="3.5" fill="currentColor"/><text x="15" y="72" font-size="11" fill="currentColor">A</text>
+        <circle cx="126" cy="55" r="3.5" fill="currentColor"/>
+        <circle cx="233" cy="55" r="3.5" fill="currentColor"/>
+        <circle cx="340" cy="55" r="3.5" fill="currentColor"/><text x="335" y="72" font-size="11" fill="currentColor">B</text>
+        <circle cx="73" cy="32" r="3.5" fill="#ef4444"/><text x="69" y="23" font-size="11" font-weight="bold" fill="#ef4444">P</text>
+        <circle cx="180" cy="78" r="3.5" fill="#ef4444"/><text x="176" y="96" font-size="11" font-weight="bold" fill="#ef4444">Q</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 7. COMPLETE QUESTION BANK (ĐỀ 1, ĐỀ 2, ĐỀ 3)
+    // =========================================================================
+    const examsData = {
+      de1: {
+        title: 'Đề ôn tập số 1',
+        p1: [
+          { q: 'Một vật dao động điều hoà dọc theo trục Ox với phương trình x = A·cos(ωt + φ) (với A > 0, ω > 0). Đại lượng A được gọi là', opts: ['A. biên độ dao động.', 'B. tần số góc của dao động.', 'C. pha ban đầu của dao động.', 'D. li độ của dao động.'], ans: 0, exp: 'Trong phương trình x = A·cos(ωt + φ), A là biên độ dao động.' },
+          { q: 'Một chất điểm dao động điều hoà theo phương trình x = 5·cos(4πt + π/3) (cm). Pha ban đầu của chất điểm là', opts: ['A. 5 rad.', 'B. 4π rad.', 'C. π/3 rad.', 'D. 4πt + π/3 rad.'], ans: 2, exp: 'Pha ban đầu φ = π/3 rad.' },
+          { q: 'Một vật nhỏ dao động điều hoà với phương trình x = 6·cos(5πt) (cm). Tốc độ cực đại của vật là', opts: ['A. 30 cm/s.', 'B. 30π cm/s.', 'C. 150π² cm/s.', 'D. 1,2π cm/s.'], ans: 1, exp: 'v_max = ω·A = 5π × 6 = 30π cm/s.' },
+          { q: 'Toa tàu có chu kì dao động riêng T₀ = 0,8 s chạy trên đường ray mỗi thanh dài L = 12,5 m. Toa tàu bị xóc mạnh nhất khi tốc độ bằng', opts: ['A. 10,0 km/h.', 'B. 15,625 km/h.', 'C. 45,0 km/h.', 'D. 56,25 km/h.'], ans: 3, exp: 'Cộng hưởng: v = L/T₀ = 12,5 / 0,8 = 15,625 m/s = 56,25 km/h.' },
+          { q: 'Trong quá trình truyền sóng cơ hình sin, bước sóng λ là', opts: ['A. khoảng cách giữa hai điểm bất kì dao động cùng pha.', 'B. quãng đường sóng truyền đi được trong một chu kì.', 'C. số dao động toàn phần mà sóng thực hiện trong 1 s.', 'D. độ lệch cực đại của phần tử môi trường khỏi vị trí cân bằng.'], ans: 1, exp: 'Bước sóng là quãng đường sóng truyền đi được trong một chu kì.' },
+          { q: 'Sóng ngang cơ học truyền được trong các môi trường nào sau đây?', opts: ['A. Chất khí và chất lỏng.', 'B. Chất khí, chất lỏng và chất rắn.', 'C. Chất rắn và bề mặt chất lỏng.', 'D. Chân không và chất rắn.'], ans: 2, exp: 'Sóng ngang truyền được trong chất rắn và trên bề mặt chất lỏng.' },
+          { q: 'Đo tần số sóng âm bằng dao động kí điện tử: núm thời gian 2 ms/ô, một chu kì chiếm 2,5 ô. Tần số của sóng âm là', opts: ['A. 200 Hz.', 'B. 500 Hz.', 'C. 100 Hz.', 'D. 250 Hz.'], ans: 0, exp: 'T = 2 × 2,5 = 5 ms = 0,005 s ⇒ f = 1/T = 200 Hz.' },
+          { q: 'Trong chân không, sắp xếp đúng theo thứ tự bước sóng giảm dần của các bức xạ điện từ là', opts: ['A. Tia gamma, tia X, tia tử ngoại, ánh sáng nhìn thấy.', 'B. Tia tử ngoại, ánh sáng nhìn thấy, tia hồng ngoại, sóng vô tuyến.', 'C. Ánh sáng nhìn thấy, tia hồng ngoại, tia tử ngoại, tia X.', 'D. Sóng vô tuyến, tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại.'], ans: 3, exp: 'Thứ tự λ giảm dần: Vô tuyến > Hồng ngoại > Ánh sáng nhìn thấy > Tử ngoại > Tia X > Gamma.' },
+          { q: 'Hai nguồn sóng được gọi là hai nguồn kết hợp khi chúng dao động', opts: ['A. cùng biên độ, cùng tần số và cùng pha ban đầu.', 'B. cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian.', 'C. cùng phương, cùng tốc độ truyền sóng và có biên độ bằng nhau.', 'D. vuông phương, cùng tần số và có độ lệch pha bằng 0.'], ans: 1, exp: 'Định nghĩa hai nguồn kết hợp: cùng phương, cùng tần số, hiệu số pha không đổi theo thời gian.' },
+          { q: 'Trên một sợi dây có sóng dừng ổn định với bước sóng λ. Khoảng cách giữa hai nút sóng liên tiếp bằng', opts: ['A. λ.', 'B. 2λ.', 'C. λ/2.', 'D. λ/4.'], ans: 2, exp: 'Khoảng cách giữa hai nút sóng liên tiếp là λ/2.' },
+          { q: 'Hình bên biểu diễn li độ u theo tọa độ x của sóng cơ hình sin (chu kì T = 0,4 s). Tốc độ truyền sóng bằng', svg: 'de1_p1_q11', opts: ['A. 60 cm/s.', 'B. 30 cm/s.', 'C. 15 cm/s.', 'D. 9,6 cm/s.'], ans: 0, exp: 'Từ đồ thị: λ = 24 cm ⇒ v = λ/T = 24/0,4 = 60 cm/s.' },
+          { q: 'Kích thích một đầu lò xo mềm nằm ngang dọc theo trục Ox tạo sóng dọc. Phát biểu nào đúng?', opts: ['A. Các vòng lò xo dao động theo phương thẳng đứng vuông góc với Ox.', 'B. Các vòng lò xo dao động qua lại dọc theo trục Ox trùng với phương truyền sóng.', 'C. Các vòng lò xo chuyển động tịnh tiến dọc theo trục Ox ra xa nguồn.', 'D. Sóng truyền trên lò xo không mang theo năng lượng.'], ans: 1, exp: 'Sóng dọc có phương dao động trùng với phương truyền sóng.' },
+          { q: 'Máy soi chiếu an ninh tại sân bay hoạt động dựa trên khả năng đâm xuyên mạnh của loại bức xạ nào?', opts: ['A. Tia hồng ngoại.', 'B. Sóng vô tuyến cực ngắn.', 'C. Tia X (tia Rơnghen).', 'D. Ánh sáng tử ngoại.'], ans: 2, exp: 'Tia X có khả năng đâm xuyên mạnh, dùng soi chiếu hành lí.' },
+          { q: 'Thí nghiệm Y-âng: λ = 0,6 μm, a = 1,2 mm, D = 1,5 m. Khoảng vân giao thoa bằng', opts: ['A. 0,48 mm.', 'B. 1,20 mm.', 'C. 0,90 mm.', 'D. 0,75 mm.'], ans: 3, exp: 'i = λD/a = (0,6×1,5)/1,2 = 0,75 mm.' },
+          { q: 'Sợi dây dài 60 cm hai đầu cố định, sóng dừng có 3 bó sóng. Bước sóng bằng', opts: ['A. 40 cm.', 'B. 20 cm.', 'C. 60 cm.', 'D. 90 cm.'], ans: 0, exp: 'L = k·λ/2 ⇒ 60 = 3·λ/2 ⇒ λ = 40 cm.' },
+          { q: 'Đo tần số âm thoa 4 lần: 440, 442, 439, 443 Hz. Bỏ qua sai số dụng cụ, kết quả phép đo là', opts: ['A. f = 441 ± 1 Hz.', 'B. f = 441,0 ± 1,5 Hz.', 'C. f = 441,0 ± 2,0 Hz.', 'D. f = 441 ± 4 Hz.'], ans: 1, exp: 'f̄ = 441 Hz; Δf̄ = (1+1+2+2)/4 = 1,5 Hz ⇒ f = 441,0 ± 1,5 Hz.' },
+          { q: 'Y-âng: a = 1 mm, D = 2 m, λ = 0,5 μm, bề rộng vùng giao thoa L = 13 mm. Số vân sáng quan sát được là', opts: ['A. 11.', 'B. 12.', 'C. 13.', 'D. 14.'], ans: 2, exp: 'i = 1 mm. N_s = 2·⌊13/(2×1)⌋ + 1 = 2×6 + 1 = 13 vân sáng.' },
+          { q: 'Sợi dây hai đầu cố định có sóng dừng ở f = 40 Hz. Tăng f thêm 20 Hz thì số bụng tăng thêm 2. Tần số nhỏ nhất tạo sóng dừng là', opts: ['A. 10 Hz.', 'B. 20 Hz.', 'C. 5 Hz.', 'D. 15 Hz.'], ans: 0, exp: 'Δf = 20 Hz ứng với 2 bó ⇒ 1 bó ứng với f_min = 10 Hz.' }
+        ],
+        p2: [
+          {
+            q: 'Một con lắc lò xo (m = 180 g) dao động điều hoà. Lấy π² = 10. Đồ thị x(t) cho A = 6 cm, tại t = 0,2 s là biên dương, t = 0,8 s là biên âm.',
+            stmts: [
+              { text: 'a) Biên độ dao động A = 6 cm và chu kì T = 1,2 s.', ans: true, exp: 'Đúng. T/2 = 0,8 - 0,2 = 0,6 s ⇒ T = 1,2 s.' },
+              { text: 'b) Từ t = 0,2 s đến t = 0,5 s, thế năng tăng dần còn động năng giảm dần.', ans: false, exp: 'Sai. Từ biên dương về VTCB thì thế năng giảm, động năng tăng.' },
+              { text: 'c) Phương trình dao động là x = 6·cos(5πt/3 - π/3) (cm).', ans: true, exp: 'Đúng. ω = 2π/1,2 = 5π/3 rad/s. Tại t=0,2s, pha bằng 0 ⇒ φ = -π/3.' },
+              { text: 'd) Tại t = 0,5 s, động năng của vật bằng 18 mJ.', ans: false, exp: 'Sai. Tại t=0,5s vật ở VTCB: W_đ = ½mω²A² = ½×0,18×(250/9)×0,06² = 0,009 J = 9 mJ.' }
+            ]
+          },
+          {
+            q: 'Sóng ngang hình sin truyền theo chiều dương Ox với f = 5 Hz. Đỉnh sóng gần nhất cách nhau 40 cm; M ở x = 20 cm (VTCB đi xuống), N ở x = 50 cm (đỉnh).',
+            stmts: [
+              { text: 'a) Bước sóng của sóng là λ = 40 cm.', ans: true, exp: 'Đúng.' },
+              { text: 'b) Phần tử nước tại M chuyển động tịnh tiến theo phương ngang ra xa nguồn.', ans: false, exp: 'Sai. Phần tử môi trường chỉ dao động tại chỗ theo phương thẳng đứng.' },
+              { text: 'c) Tốc độ truyền sóng bằng 2 m/s và hai phần tử M, N dao động vuông pha nhau.', ans: true, exp: 'Đúng. v = λf = 0,4×5 = 2 m/s; d_MN = 30 cm = 3λ/4 ⇒ vuông pha.' },
+              { text: 'd) Tại thời điểm vẽ đồ thị, phần tử M đang đi xuống theo chiều âm Ou.', ans: false, exp: 'Sai. Sóng truyền sang phải, M ở sườn trước đang đi lên.' }
+            ]
+          },
+          {
+            q: 'Giao thoa sóng mặt nước: S₁S₂ = 18 cm, cùng pha, f = 20 Hz, v = 80 cm/s.',
+            stmts: [
+              { text: 'a) Bước sóng của sóng là λ = 4 cm.', ans: true, exp: 'Đúng. λ = v/f = 80/20 = 4 cm.' },
+              { text: 'b) Đường trung trực của S₁S₂ là một đường cực đại giao thoa.', ans: true, exp: 'Đúng, vì hai nguồn dao động cùng pha.' },
+              { text: 'c) Trên S₁S₂, khoảng cách giữa hai cực tiểu liên tiếp bằng 4 cm.', ans: false, exp: 'Sai. Khoảng cách đó là λ/2 = 2 cm.' },
+              { text: 'd) Trên đoạn S₁S₂ có tất cả 11 điểm dao động với biên độ cực đại.', ans: false, exp: 'Sai. -18/4 < k < 18/4 ⇒ -4,5 < k < 4,5 ⇒ k ∈ {-4..4} có 9 cực đại.' }
+            ]
+          },
+          {
+            q: 'Sợi dây AB dài L = 90 cm hai đầu cố định, f = 25 Hz có 3 bó sóng dừng. P và Q là hai bụng sóng thuộc hai bó cạnh nhau.',
+            svg: 'de1_p2_q4',
+            stmts: [
+              { text: 'a) Trên dây có 4 nút sóng (kể cả A, B) và 3 bụng sóng.', ans: true, exp: 'Đúng.' },
+              { text: 'b) Hai điểm bụng P và Q luôn dao động cùng pha với nhau.', ans: false, exp: 'Sai. Hai bó liên tiếp luôn dao động ngược pha.' },
+              { text: 'c) Tốc độ truyền sóng trên dây bằng 15 m/s.', ans: true, exp: 'Đúng. λ = 2L/3 = 60 cm = 0,6 m ⇒ v = λf = 0,6×25 = 15 m/s.' },
+              { text: 'd) Nếu bụng có biên độ 4 cm thì M cách A một đoạn 5 cm có biên độ 2 cm.', ans: true, exp: 'Đúng. A_M = 4·|sin(2π·5/60)| = 4·sin(π/6) = 2 cm.' }
+            ]
+          }
+        ],
+        p3: [
+          { q: 'Hai dao động x₁ = 4·cos(10πt - π/6) và x₂ = 4·cos(10πt + π/2). Độ lớn độ lệch pha bằng bao nhiêu rad (làm tròn 2 chữ số thập phân)?', ans: 2.09, tol: 0.02, exp: 'Δφ = π/2 - (-π/6) = 2π/3 ≈ 2,09 rad.' },
+          { q: 'Con lắc lò xo k = 40 N/m, A = 5 cm. Cơ năng của con lắc bằng bao nhiêu mJ?', ans: 50, tol: 0.5, exp: 'W = ½kA² = ½×40×(0,05)² = 0,05 J = 50 mJ.' },
+          { q: 'Sóng âm f = 680 Hz truyền trong không khí v = 340 m/s. Bước sóng bằng bao nhiêu mét?', ans: 0.5, tol: 0.01, exp: 'λ = v/f = 340/680 = 0,5 m.' },
+          { q: 'Vệ tinh địa tĩnh cao h = 36 000 km, c = 3·10⁸ m/s. Thời gian tín hiệu truyền thẳng từ mặt đất lên vệ tinh bằng bao nhiêu ms?', ans: 120, tol: 0.5, exp: 't = h/c = 36×10⁶ / (3×10⁸) = 0,12 s = 120 ms.' },
+          { q: 'Y-âng: a = 1,5 mm, D = 2,0 m, khoảng cách từ vân trung tâm đến vân sáng bậc 4 là 3,2 mm. Bước sóng λ bằng bao nhiêu μm?', ans: 0.6, tol: 0.01, exp: 'i = 3,2/4 = 0,8 mm ⇒ λ = ai/D = (1,5×0,8)/2 = 0,6 μm.' },
+          { q: 'Sợi dây L = 75 cm hai đầu cố định, v = 30 m/s. Tần số nhỏ nhất tạo sóng dừng bằng bao nhiêu Hz?', ans: 20, tol: 0.5, exp: 'f_min = v/(2L) = 30/(2×0,75) = 20 Hz.' }
+        ],
+        p4: []
+      },
+
+      de2: {
+        title: 'Đề ôn tập số 2',
+        p1: [
+          { q: 'Cơ năng của một vật dao động điều hòa tỉ lệ thuận với', opts: ['A. biên độ dao động.', 'B. bình phương li độ dao động.', 'C. bình phương biên độ dao động.', 'D. tần số dao động.'], ans: 2, exp: 'W = ½kA² nên tỉ lệ thuận với bình phương biên độ.' },
+          { q: 'Khi có sóng dừng trên sợi dây đàn hồi thì', opts: ['A. trên dây có sự giao thoa của sóng ngang và sóng dọc.', 'B. trên dây có những điểm dao động cực đại xen kẽ những điểm đứng yên.', 'C. trên dây chỉ còn sóng phản xạ còn sóng tới bị dừng lại.', 'D. tất cả các điểm trên dây đều dừng dao động.'], ans: 1, exp: 'Sóng dừng gồm các bụng (cực đại) xen kẽ nút (đứng yên).' },
+          { q: 'Vật dao động điều hòa với A = 5 cm. Quãng đường đi được trong một chu kì là', opts: ['A. 15 cm.', 'B. 20 cm.', 'C. 5 cm.', 'D. 10 cm.'], ans: 1, exp: 'S = 4A = 4×5 = 20 cm.' },
+          { q: 'Khi sóng âm truyền từ không khí vào nước thì', opts: ['A. chu kì của nó tăng.', 'B. tốc độ truyền sóng giảm.', 'C. tần số của nó không thay đổi.', 'D. bước sóng của nó giảm.'], ans: 2, exp: 'Tần số sóng không đổi khi truyền qua các môi trường khác nhau.' },
+          { q: 'Trong giao thoa sóng trên mặt nước, phát biểu nào đúng?', opts: ['A. Chỉ xảy ra với hai nguồn đồng pha.', 'B. Điểm M có biên độ cực đại khi hai sóng đến M cùng pha nhau.', 'C. Hiệu đường đi bằng số bán nguyên bước sóng thì cực đại.', 'D. Hiệu đường đi bằng số nguyên bước sóng thì cực tiểu.'], ans: 1, exp: 'Hai sóng cùng pha gặp nhau thì tăng cường nhau (cực đại).' },
+          { q: 'Để phân loại sóng ngang và sóng dọc người ta dựa vào', opts: ['A. Phương dao động và phương truyền sóng.', 'B. Phương truyền sóng và tần số sóng.', 'C. Phương dao động và tốc độ truyền sóng.', 'D. Tốc độ truyền sóng và bước sóng.'], ans: 0, exp: 'Dựa vào góc giữa phương dao động và phương truyền sóng.' },
+          { q: 'Nhận xét nào sai về sóng điện từ?', opts: ['A. Bị phản xạ khi gặp mặt phân cách.', 'B. Truyền trong chân không với c = 3·10⁸ m/s.', 'C. Chỉ truyền được trong môi trường vật chất đàn hồi.', 'D. Là sóng ngang.'], ans: 2, exp: 'Sóng điện từ truyền được cả trong chân không.' },
+          { q: 'Sóng FM có f = 100 MHz, c = 3·10⁸ m/s. Bước sóng có giá trị là', opts: ['A. 5 m.', 'B. 10 m.', 'C. 3 m.', 'D. 2 m.'], ans: 2, exp: 'λ = c/f = 3×10⁸ / (100×10⁶) = 3 m.' },
+          { q: 'Mũi nhọn O chạm mặt nước dao động thẳng đứng tạo sóng ngang. Nhận xét đúng là', opts: ['A. Các phần tử dao động vuông góc với phương truyền sóng.', 'B. Miếng xốp bị đẩy đi xa theo chiều truyền sóng.', 'C. Miếng xốp dao động trùng phương truyền sóng.', 'D. Các phần tử đứng yên tại chỗ.'], ans: 0, exp: 'Sóng ngang có phương dao động vuông góc với phương truyền sóng.' },
+          { q: 'Dây dài 60 cm, sóng dừng 3 bó sóng. Bước sóng là', opts: ['A. 40 cm.', 'B. 30 cm.', 'C. 20 cm.', 'D. 60 cm.'], ans: 0, exp: 'λ = 2L/k = 120/3 = 40 cm.' },
+          { q: 'Con lắc lò xo có T₀ = 1 s. Để cộng hưởng mạnh nhất, tần số góc lực cưỡng bức là', opts: ['A. 1/π rad/s.', 'B. 2π rad/s.', 'C. π rad/s.', 'D. 1/(2π) rad/s.'], ans: 1, exp: 'ω = 2π/T₀ = 2π rad/s.' },
+          { q: 'Trong x = A·cos(ωt + φ), đơn vị rad/s là của đại lượng', opts: ['A. Tần số góc ω.', 'B. Biên độ A.', 'C. Chu kì T.', 'D. Pha dao động.'], ans: 0, exp: 'Đơn vị của tần số góc ω là rad/s.' }
+        ],
+        p2: [
+          {
+            q: 'Vật m = 1 kg dao động điều hòa với T = 0,2π s, biên độ A = 2 cm.',
+            stmts: [
+              { text: 'a) Tần số góc ω = 10 rad/s.', ans: true, exp: 'Đúng. ω = 2π / (0,2π) = 10 rad/s.' },
+              { text: 'b) Tốc độ cực đại v_max = 2 m/s.', ans: false, exp: 'Sai. v_max = ωA = 10 × 0,02 = 0,2 m/s.' },
+              { text: 'c) Khi động năng giảm thì thế năng tăng và ngược lại.', ans: true, exp: 'Đúng (bảo toàn cơ năng).' },
+              { text: 'd) Cơ năng của vật bằng 0,02 J.', ans: true, exp: 'Đúng. W = ½mω²A² = ½×1×100×0,0004 = 0,02 J.' }
+            ]
+          },
+          {
+            q: 'Sóng cơ truyền trên dây theo Ox, đầu O dao động vuông góc với dây. T = 0,8 s, sau 0,3 s sóng truyền được 1,2 cm.',
+            stmts: [
+              { text: 'a) Sóng truyền trên dây là sóng dọc.', ans: false, exp: 'Sai. Đó là sóng ngang.' },
+              { text: 'b) Tốc độ truyền sóng là 4 cm/s.', ans: true, exp: 'Đúng. v = 1,2/0,3 = 4 cm/s.' },
+              { text: 'c) Bước sóng có giá trị là 3,2 m.', ans: false, exp: 'Sai. λ = vT = 4×0,8 = 3,2 cm (không phải m).' },
+              { text: 'd) Điểm M cách O một đoạn 2,5 cm trễ pha so với O là 25π/16 rad.', ans: true, exp: 'Đúng. Δφ = 2π·2,5/3,2 = 25π/16 rad.' }
+            ]
+          }
+        ],
+        p3: [
+          { q: 'Sóng vô tuyến từ Trái Đất tới Mặt Trăng rồi phản xạ về mất 2,56 s (c = 3·10⁸ m/s). Khoảng cách là X·10⁸ m. Tìm X?', ans: 3.84, tol: 0.02, exp: 'd = c·t/2 = 3·10⁸ × 2,56 / 2 = 3,84·10⁸ m ⇒ X = 3,84.' },
+          { q: 'Hai con lắc lò xo có m₁ = 8m₂ và k₁ = k₂/2. Tỉ số f₁/f₂ bằng bao nhiêu?', ans: 0.25, tol: 0.01, exp: 'f₁/f₂ = √((k₁/k₂)·(m₂/m₁)) = √((1/2)·(1/8)) = √(1/16) = 0,25.' },
+          { q: 'Kính James Webb cách Trái Đất 1,5 triệu km. Thời gian sóng vô tuyến truyền về Trái Đất (giây)?', ans: 5, tol: 0.1, exp: 't = 1,5×10⁹ / (3×10⁸) = 5 s.' },
+          { q: 'Hai điểm gần nhau nhất cách 6 cm lệch pha 2π/3, tốc độ v = 360 cm/s. Tần số f bằng bao nhiêu Hz?', ans: 20, tol: 0.5, exp: '2π·6/λ = 2π/3 ⇒ λ = 18 cm ⇒ f = 360/18 = 20 Hz.' }
+        ],
+        p4: [
+          {
+            q: 'Phao cá nhô lên cao 6 lần liên tiếp trong 4 s, tốc độ truyền sóng v = 0,6 m/s. a) Tính chu kì T. b) Quãng đường sóng truyền trong thời gian phao nhô 3 lần liên tiếp.',
+            sol: 'a) 6 lần nhô lên liên tiếp tương ứng với 5 chu kì: 5T = 4 s ⇒ T = 0,8 s.\nb) 3 lần nhô lên liên tiếp tương ứng với 2 chu kì: t = 2T = 1,6 s.\nQuãng đường sóng truyền được: s = v·t = 0,6 × 1,6 = 0,96 m.'
+          },
+          {
+            q: 'Thí nghiệm Y-âng: a = 0,2 mm, D = 1,2 m, i = 3,6 mm, bề rộng vùng giao thoa 25 mm. a) Tính λ. b) Khoảng cách giữa hai vân tối ngoài cùng.',
+            sol: 'a) λ = a·i / D = (0,2 × 3,6) / 1,2 = 0,6 μm.\nb) Số vân tối: L / (2i) = 25 / 7,2 ≈ 3,47 ⇒ 3,47 < 3,5 ⇒ chỉ có vân tối bậc ±3, ±2, ±1 (6 vân tối).\nKhoảng cách hai vân tối ngoài cùng: d = 2 × (2,5·i) = 5i = 5 × 3,6 = 18 mm.'
+          },
+          {
+            q: 'Sóng dừng trên dây dài 100 cm, f = 21 Hz có 2 bó sóng (3 nút). a) Tính tốc độ truyền sóng v. b) Muốn tăng thêm 4 nút sóng phải tăng tần số lên bao nhiêu?',
+            sol: 'a) L = 2·λ/2 = λ ⇒ λ = 100 cm = 1 m.\nTốc độ truyền sóng: v = λ·f = 1 × 21 = 21 m/s.\nb) Ban đầu có 3 nút (k = 2 bó). Tăng thêm 4 nút là 7 nút (k′ = 6 bó).\nf′ = k′·(v / 2L) = 6 × (21 / 2) = 63 Hz.'
+          }
+        ]
+      },
+
+      de3: {
+        title: 'Đề ôn tập số 3',
+        p1: [
+          { q: 'Đơn vị cường độ sóng trong hệ SI là', opts: ['A. J/s.', 'B. W/s.', 'C. J/m².', 'D. W/m².'], ans: 3, exp: 'Cường độ sóng I = P/S có đơn vị W/m².' },
+          { q: 'Để xảy ra giao thoa, hai nguồn sóng phải dao động cùng phương, cùng ... và có độ lệch pha ... theo thời gian.', opts: ['A. biên độ – không đổi.', 'B. tần số – tuần hoàn.', 'C. tần số – không đổi.', 'D. biên độ – tuần hoàn.'], ans: 2, exp: 'Cùng tần số và độ lệch pha không đổi.' },
+          { q: 'Thế năng của một vật dao động điều hòa tỉ lệ thuận với', opts: ['A. bình phương biên độ.', 'B. li độ.', 'C. biên độ.', 'D. bình phương li độ.'], ans: 3, exp: 'W_t = ½kx² nên tỉ lệ với bình phương li độ x².' },
+          { q: 'Con lắc đơn chiều dài l dao động điều hòa tại nơi có gia tốc trọng trường g có chu kì là', opts: ['A. 2π√(g/l).', 'B. √(l/g).', 'C. √(g/l).', 'D. 2π√(l/g).'], ans: 3, exp: 'T = 2π√(l/g).' },
+          { q: 'Vật dao động x = 2·cos(2πt + π) (cm) thì biên độ là', opts: ['A. 2π cm.', 'B. -2 cm.', 'C. 2 cm.', 'D. π cm.'], ans: 2, exp: 'Biên độ A = 2 cm.' },
+          { q: 'Bước sóng là', opts: ['A. khoảng cách giữa một đỉnh và một đáy.', 'B. khoảng cách giữa hai đỉnh sóng.', 'C. quãng đường sóng truyền được trong một chu kì.', 'D. quãng đường sóng truyền được trong hai chu kì.'], ans: 2, exp: 'Định nghĩa chuẩn của bước sóng.' },
+          { q: 'Vật dao động cưỡng bức có biên độ ... và phụ thuộc vào ...', opts: ['A. không đổi – biên độ ngoại lực.', 'B. biến thiên điều hòa – biên độ ngoại lực.', 'C. không đổi – li độ ngoại lực.', 'D. biến thiên điều hòa – li độ ngoại lực.'], ans: 0, exp: 'Biên độ không đổi và phụ thuộc biên độ ngoại lực.' },
+          { q: 'Ánh sáng là ... và ... trong chân không.', opts: ['A. hạt vật chất – không truyền được.', 'B. sóng điện từ – không truyền được.', 'C. sóng điện từ – truyền được.', 'D. hạt vật chất – truyền được.'], ans: 2, exp: 'Ánh sáng là sóng điện từ và truyền được trong chân không.' },
+          { q: 'Dây đàn hồi L có một đầu cố định, một đầu tự do. Điều kiện có sóng dừng là', opts: ['A. L = (2n+1)λ/4.', 'B. L = nλ/2.', 'C. L = (2n+1)λ/2.', 'D. L = nλ/4.'], ans: 0, exp: '1 đầu cố định 1 đầu tự do: L = (2n+1)λ/4.' },
+          { q: 'Sóng ngang là sóng có các phần tử môi trường dao động theo phương', opts: ['A. trùng phương truyền sóng.', 'B. vuông góc với phương truyền sóng.', 'C. nằm ngang.', 'D. thẳng đứng.'], ans: 1, exp: 'Sóng ngang dao động vuông góc với phương truyền sóng.' },
+          { q: 'Biên độ của sóng âm càng lớn thì âm nghe càng', opts: ['A. cao.', 'B. thấp.', 'C. nhỏ.', 'D. to.'], ans: 3, exp: 'Biên độ càng lớn ⇒ âm nghe càng to.' }
+        ],
+        p2: [
+          {
+            q: 'Dựa vào bảng thang sóng điện từ (Bức xạ 1: 760 nm - 1 mm; Bức xạ 2: 10 nm - 380 nm; Bức xạ 3: 30 pm - 3 nm).',
+            stmts: [
+              { text: 'a) Bức xạ 2 có phạm vi tần số là 790·10¹² – 3000·10¹² Hz.', ans: true, exp: 'Đúng (tia tử ngoại).' },
+              { text: 'b) Bức xạ 3 được sử dụng để kiểm tra hành lí khách đi máy bay.', ans: true, exp: 'Đúng (tia X).' },
+              { text: 'c) Sóng vô tuyến là sóng ngang.', ans: true, exp: 'Đúng (mọi sóng điện từ đều là sóng ngang).' },
+              { text: 'd) Bức xạ 1 là tia tử ngoại.', ans: false, exp: 'Sai. Bức xạ 1 (760 nm – 1 mm) là tia hồng ngoại.' }
+            ]
+          },
+          {
+            q: 'Sóng ngang truyền trên dây biên độ 4 mm từ trái sang phải, bước sóng 15 cm.',
+            stmts: [
+              { text: 'a) Bước sóng có giá trị 15 cm.', ans: true, exp: 'Đúng.' },
+              { text: 'b) Biên độ sóng là 4 cm.', ans: false, exp: 'Sai. Biên độ là 4 mm (0,4 cm).' },
+              { text: 'c) Nếu tốc độ truyền sóng là 12 m/s thì tần số là 80 Hz.', ans: true, exp: 'Đúng. f = v/λ = 12 / 0,15 = 80 Hz.' }
+            ]
+          }
+        ],
+        p3: [
+          { q: 'Chất điểm DĐĐH với T = 1 s, A = 2,5 cm. Khi pha dao động là π/2 thì tốc độ vật bằng bao nhiêu cm/s (làm tròn 1 chữ số)?', ans: 15.7, tol: 0.2, exp: 'v = ωA = 2π × 2,5 = 5π ≈ 15,7 cm/s.' },
+          { q: 'Y-âng: a = 0,2 mm, D = 1,2 m, λ = 500 nm. Vị trí vân tối thứ 2 cách vân trung tâm bao nhiêu mm?', ans: 4.5, tol: 0.1, exp: 'i = 3 mm. Vân tối thứ 2: x = 1,5·i = 4,5 mm.' },
+          { q: 'Giao thoa mặt nước: khoảng cách giữa 3 cực đại liên tiếp trên AB là 0,5 cm, f = 100 Hz. Tốc độ truyền sóng (m/s)?', ans: 0.5, tol: 0.02, exp: '2·(λ/2) = λ = 0,5 cm = 0,005 m ⇒ v = λf = 0,5 m/s.' },
+          { q: 'Cột khí cộng hưởng nghe to nhất lần 1 ở L₁ = 9 cm, lần 2 ở L₂ = 27 cm. Bước sóng λ bằng bao nhiêu cm?', ans: 36, tol: 0.5, exp: 'λ = 2(L₂ - L₁) = 2(27 - 9) = 36 cm.' }
+        ],
+        p4: [
+          {
+            q: 'Con lắc lò xo nằm ngang A = 5 cm. Sau nửa chu kì, vật có x = 2,5√2 cm và v = 50√2 cm/s. a) Tìm ω. b) m = 500 g, tìm k.',
+            sol: 'a) Áp dụng hệ thức độc lập: A² = x² + v²/ω²\n⇒ 25 = 12,5 + 5000/ω² ⇒ ω² = 400 ⇒ ω = 20 rad/s.\nb) Độ cứng lò xo: k = m·ω² = 0,5 × 400 = 200 N/m.'
+          },
+          {
+            q: 'Sóng dừng hai đầu cố định L = 80 cm, v = 20 m/s. a) f = 50 Hz có bao nhiêu nút sóng? b) Để số nút tăng gấp đôi cần tăng f thêm bao nhiêu Hz?',
+            sol: 'a) k = 2Lf / v = (2 × 0,8 × 50) / 20 = 4 bó sóng ⇒ có 5 nút sóng.\nb) Số nút tăng gấp đôi là 10 nút ⇒ k′ = 9 bó sóng.\nf′ = k′·v / (2L) = 9 × 20 / 1,6 = 112,5 Hz ⇒ cần tăng thêm 112,5 - 50 = 62,5 Hz.'
+          },
+          {
+            q: 'Y-âng: a = 0,15 mm, λ₁ = 0,75 μm. Đoạn MP = 7,2 mm có 9 vân sáng liên tiếp (M, P là vân sáng). a) Tìm D. b) Thay λ₂ thì trên MP có 11 đến 15 vân sáng (M, P là vân sáng), N cách M 2,7 mm là vân tối. Tìm λ₂.',
+            sol: 'a) 9 vân sáng liên tiếp cách nhau 8i₁ = 7,2 mm ⇒ i₁ = 0,9 mm.\nD = a·i₁ / λ₁ = (0,15 × 0,9) / 0,75 = 0,18 m.\nb) MP = k·i₂ với 10 ≤ k ≤ 14. Thử k = 12 ⇒ i₂ = 0,6 mm.\nKhi đó 2,7 / 0,6 = 4,5 (bán nguyên ⇒ vân tối!).\nVậy λ₂ = a·i₂ / D = (0,15 × 0,6) / 0,18 = 0,5 μm.'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 8. PRACTICE ENGINE STATE & RENDERING
+    // =========================================================================
+    let currentExamKey = 'de1';
+    let userStats = {}; // key: "exam_type_idx" -> boolean (isCorrect)
+
+    function updateScoreUI() {
+      const vals = Object.values(userStats);
+      const correct = vals.filter(Boolean).length;
+      const wrong = vals.length - correct;
+      document.getElementById('live-correct').textContent = correct;
+      document.getElementById('live-wrong').textContent = wrong;
+      document.getElementById('dash-correct').textContent = correct;
+      document.getElementById('dash-answered').textContent = vals.length;
+
+      // Update progress bar
+      const pct = Math.min(100, Math.round((vals.length / Math.max(1, getTotalQuestionsForCurrent())) * 100));
+      document.getElementById('exam-progress-bar').style.width = `${pct}%`;
+    }
+
+    function getTotalQuestionsForCurrent() {
+      const keys = currentExamKey === 'all' ? ['de1', 'de2', 'de3'] : [currentExamKey];
+      let total = 0;
+      keys.forEach(k => {
+        const e = examsData[k];
+        total += e.p1.length + e.p2.reduce((acc, q) => acc + q.stmts.length, 0) + e.p3.length;
+      });
+      return total;
+    }
+
+    function selectExam(key) {
+      currentExamKey = key;
+      document.querySelectorAll('.exam-select-btn').forEach(btn => {
+        if (btn.dataset.exam === key) {
+          btn.className = 'exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white transition shadow-sm';
+        } else {
+          btn.className = 'exam-select-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        }
+      });
+      renderQuestions();
+      updateScoreUI();
+    }
+
+    function resetCurrentExam() {
+      if (currentExamKey === 'all') {
+        userStats = {};
+      } else {
+        Object.keys(userStats).forEach(k => {
+          if (k.startsWith(currentExamKey + '_')) delete userStats[k];
+        });
+      }
+      renderQuestions();
+      updateScoreUI();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const keys = currentExamKey === 'all' ? ['de1', 'de2', 'de3'] : [currentExamKey];
+      let html = '';
+
+      keys.forEach(ek => {
+        const exam = examsData[ek];
+        html += `<div class="space-y-6">`;
+        if (currentExamKey === 'all') {
+          html += `<h2 class="text-xl font-extrabold text-blue-600 dark:text-blue-400 border-b border-slate-200 dark:border-slate-800 pb-2">${exam.title}</h2>`;
+        }
+
+        // PHẦN I
+        if (exam.p1.length) {
+          html += `<div class="space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs">PHẦN I</span>
+              Câu trắc nghiệm nhiều phương án lựa chọn (${exam.p1.length} câu)
+            </h3>`;
+          exam.p1.forEach((item, idx) => {
+            const qid = `${ek}_p1_${idx}`;
+            html += `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm" id="card_${qid}">
+              <p class="font-semibold text-sm sm:text-base mb-3 text-slate-900 dark:text-white">
+                <span class="text-blue-600 dark:text-blue-400 font-bold">Câu ${idx + 1}.</span> ${item.q}
+              </p>
+              ${item.svg ? svgs[item.svg] : ''}
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${item.opts.map((opt, oi) => `
+                  <button onclick="answerP1('${ek}', ${idx}, ${oi})" id="btn_${qid}_${oi}"
+                    class="text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800 transition">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="exp_${qid}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+            </div>`;
+          });
+          html += `</div>`;
+        }
+
+        // PHẦN II
+        if (exam.p2.length) {
+          html += `<div class="space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs">PHẦN II</span>
+              Câu trắc nghiệm Đúng / Sai (${exam.p2.length} câu)
+            </h3>`;
+          exam.p2.forEach((item, idx) => {
+            html += `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+              <p class="font-semibold text-sm sm:text-base mb-3 text-slate-900 dark:text-white">
+                <span class="text-indigo-600 dark:text-indigo-400 font-bold">Câu ${idx + 1}.</span> ${item.q}
+              </p>
+              ${item.svg ? svgs[item.svg] : ''}
+              <div class="space-y-2.5">
+                ${item.stmts.map((st, si) => {
+                  const sid = `${ek}_p2_${idx}_${si}`;
+                  return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span class="text-xs sm:text-sm text-slate-800 dark:text-slate-200">${st.text}</span>
+                      <div class="flex gap-1.5 shrink-0">
+                        <button onclick="answerP2('${ek}', ${idx}, ${si}, true)" id="tf_${sid}_true"
+                          class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition">Đúng</button>
+                        <button onclick="answerP2('${ek}', ${idx}, ${si}, false)" id="tf_${sid}_false"
+                          class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-900/30 transition">Sai</button>
+                      </div>
+                    </div>
+                    <div id="exp_${sid}" class="hidden mt-2 text-xs text-slate-600 dark:text-slate-300 italic"></div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+          });
+          html += `</div>`;
+        }
+
+        // PHẦN III
+        if (exam.p3.length) {
+          html += `<div class="space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs">PHẦN III</span>
+              Câu trắc nghiệm trả lời ngắn (${exam.p3.length} câu)
+            </h3>`;
+          exam.p3.forEach((item, idx) => {
+            const sid = `${ek}_p3_${idx}`;
+            html += `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+              <p class="font-semibold text-sm sm:text-base mb-3 text-slate-900 dark:text-white">
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Câu ${idx + 1}.</span> ${item.q}
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" id="inp_${sid}" placeholder="Nhập số (VD: 0,5 hoặc 0.5)"
+                  class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"/>
+                <button onclick="checkP3('${ek}', ${idx})"
+                  class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Kiểm tra</button>
+              </div>
+              <div id="exp_${sid}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+            </div>`;
+          });
+          html += `</div>`;
+        }
+
+        // PHẦN IV (Tự luận)
+        if (exam.p4.length) {
+          html += `<div class="space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs">PHẦN IV</span>
+              Tự luận — Hướng dẫn giải chi tiết (${exam.p4.length} câu)
+            </h3>`;
+          exam.p4.forEach((item, idx) => {
+            html += `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+              <p class="font-semibold text-sm sm:text-base mb-3 text-slate-900 dark:text-white whitespace-pre-line">
+                <span class="text-amber-600 dark:text-amber-400 font-bold">Câu ${idx + 1}.</span> ${item.q}
+              </p>
+              <details class="group">
+                <summary class="cursor-pointer inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline list-none">
+                  <span>👁️ Xem lời giải chi tiết</span>
+                </summary>
+                <div class="mt-3 p-4 rounded-xl bg-amber-50/70 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 text-xs sm:text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed font-medium">
+                  ${item.sol}
+                </div>
+              </details>
+            </div>`;
+          });
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function answerP1(ek, idx, choice) {
+      const item = examsData[ek].p1[idx];
+      const qid = `${ek}_p1_${idx}`;
+      const isCorrect = choice === item.ans;
+      userStats[qid] = isCorrect;
+      updateScoreUI();
+
+      // Style buttons
+      item.opts.forEach((_, oi) => {
+        const btn = document.getElementById(`btn_${qid}_${oi}`);
+        btn.className = 'text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition ';
+        if (oi === item.ans) {
+          btn.className += 'bg-emerald-100 border-emerald-500 text-emerald-900 dark:bg-emerald-900/40 dark:border-emerald-500 dark:text-emerald-200 font-bold';
+        } else if (oi === choice && !isCorrect) {
+          btn.className += 'bg-rose-100 border-rose-500 text-rose-900 dark:bg-rose-900/40 dark:border-rose-500 dark:text-rose-200 font-bold';
+        } else {
+          btn.className += 'border-slate-200 dark:border-slate-700 opacity-60';
+        }
+      });
+
+      const exp = document.getElementById(`exp_${qid}`);
+      exp.classList.remove('hidden');
+      exp.className = `mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 text-rose-800 dark:bg-rose-900/20 dark:text-rose-300 border border-rose-200 dark:border-rose-800'}`;
+      exp.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}</strong> ${item.exp}`;
+    }
+
+    function answerP2(ek, idx, si, choice) {
+      const st = examsData[ek].p2[idx].stmts[si];
+      const sid = `${ek}_p2_${idx}_${si}`;
+      const isCorrect = choice === st.ans;
+      userStats[sid] = isCorrect;
+      updateScoreUI();
+
+      const btnT = document.getElementById(`tf_${sid}_true`);
+      const btnF = document.getElementById(`tf_${sid}_false`);
+      btnT.className = 'px-3 py-1 rounded-lg border text-xs font-bold transition ' + (st.ans === true ? 'bg-emerald-600 border-emerald-600 text-white' : (choice === true ? 'bg-rose-600 border-rose-600 text-white' : 'border-slate-300 dark:border-slate-600 opacity-50'));
+      btnF.className = 'px-3 py-1 rounded-lg border text-xs font-bold transition ' + (st.ans === false ? 'bg-emerald-600 border-emerald-600 text-white' : (choice === false ? 'bg-rose-600 border-rose-600 text-white' : 'border-slate-300 dark:border-slate-600 opacity-50'));
+
+      const exp = document.getElementById(`exp_${sid}`);
+      exp.classList.remove('hidden');
+      exp.innerHTML = `<strong class="${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isCorrect ? '✓ Chính xác!' : '✗ Sai.'}</strong> ${st.exp}`;
+    }
+
+    function checkP3(ek, idx) {
+      const item = examsData[ek].p3[idx];
+      const sid = `${ek}_p3_${idx}`;
+      const raw = document.getElementById(`inp_${sid}`).value.trim().replace(',', '.');
+      const num = parseFloat(raw);
+      const exp = document.getElementById(`exp_${sid}`);
+      exp.classList.remove('hidden');
+
+      if (isNaN(num)) {
+        exp.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        exp.textContent = 'Vui lòng nhập một giá trị số hợp lệ.';
+        return;
+      }
+
+      const isCorrect = Math.abs(num - item.ans) <= item.tol;
+      userStats[sid] = isCorrect;
+      updateScoreUI();
+
+      exp.className = `mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 text-rose-800 dark:bg-rose-900/20 dark:text-rose-300 border border-rose-200 dark:border-rose-800'}`;
+      exp.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${item.ans}).`}</strong> ${item.exp}`;
+    }
+
+    // Initial render
+    selectExam('de1');
+  </script>
+</body>
+</html>
